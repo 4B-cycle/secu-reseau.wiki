@@ -37,7 +37,7 @@ Le Datacenter, hébergé au siège, est divisé en deux grandes zones contrôlé
 
 **Topologie Logique du Datacenter :**
 
-<img width="896" height="729" alt="topo logique datacenter" src="https://github.com/user-attachments/assets/61a18e5a-cf18-4532-afa2-89479b734e5c" />
+<img width="675" height="875" alt="topologiquedatacenter" src="https://github.com/user-attachments/assets/b79802a5-c741-47e5-99bb-23c55a1501a1" />
 
 
 **Topologie Physique du Datacenter :**
