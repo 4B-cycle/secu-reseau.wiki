@@ -2,7 +2,7 @@
 
 **Client :** Novatech SARL  
 **Cours :** Sécurité des réseaux (Examen pratique - Seconde session)  
-**Groupe :** Bastien Eloin, Julien Wilems, Marie, Gaylor  
+**Groupe :** Julien Willems, Marie Pierrard, Gaylor Lamand, Bastien Eloin
 **Date :** 24 aout  
 
 ---
