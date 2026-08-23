@@ -22,7 +22,7 @@ L'infrastructure actuelle, composée de matériel grand public, n'est plus adapt
 Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intrusion, le réseau a été segmenté en plusieurs VLANs. Par ailleurs, conformément au cahier des charges, le protocole IPv6 a été désactivé sur l'ensemble des équipements.
 
 **Topologie Logique Globale :**
-<img width="1300" height="1200" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
+<img width="1100" height="1000" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
 
 
 ### Plan d'adressage (Aperçu)
@@ -66,13 +66,6 @@ La règle de base appliquée sur nos pare-feux est un refus par défaut (**Deny 
 
 Pour valider le fonctionnement de notre architecture tout en respectant la contrainte technique de CML (maximum 5 machines actives simultanément), nous avons ciblé nos tests sur les aspects critiques :
 
-1. **Test de la R&D :** Ping depuis une machine R&D vers Internet (résultat attendu : bloqué).
-2. **Test DMZ :** Accès au serveur Web depuis une machine simulant l'extérieur (résultat attendu : succès).
-3. **Test d'isolement :** Tentative de communication depuis la machine "Attaquant / Kali" vers des VLANs non autorisés.
-4. **Validation du VPN :** Vérification du trafic chiffré dans le tunnel IPsec entre les deux sites.
-
-*(Note : Détaillez ici brièvement quelles sont les 5 machines exactes que vous avez placées dans votre projet CML).*
-
 ---
 
 ## 6. Propositions d'évolutions (Hors Contexte)
@@ -106,5 +99,3 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 ---
 
 ## 7. Annexes Techniques
-
-*(Insérez ici vos configurations CML brutes : règles d'ACL, configuration des trunks, paramètres IPsec, etc.)*
