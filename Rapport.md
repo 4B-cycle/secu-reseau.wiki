@@ -190,14 +190,14 @@ router ospf 1
 ip route 0.0.0.0 0.0.0.0 10.10.0.253
 !
 !
-ip access-list extended VLAN10-IN
+ip access-list extended VLAN10
  deny   ip 10.10.10.0 0.0.0.255 10.10.20.0 0.0.0.255
  deny   ip 10.10.10.0 0.0.0.255 10.10.30.0 0.0.0.255
  deny   ip 10.10.10.0 0.0.0.255 10.10.70.0 0.0.0.255
  deny   ip 10.10.10.0 0.0.0.255 10.10.100.0 0.0.0.255
  permit ip any any
 !
-ip access-list extended VLAN70-IN
+ip access-list extended VLAN70
  deny   ip 10.10.70.0 0.0.0.255 10.10.10.0 0.0.0.255
  deny   ip 10.10.70.0 0.0.0.255 10.10.20.0 0.0.0.255
  deny   ip 10.10.70.0 0.0.0.255 10.10.30.0 0.0.0.255
@@ -222,12 +222,12 @@ interface FastEthernet1/10
 interface Vlan10
  description ADMINISTRATION
  ip address 10.20.10.254 255.255.255.0
- ip access-group VLAN10-IN in
+ ip access-group VLAN10
 !
 interface Vlan20
  description R&D
  ip address 10.20.20.254 255.255.255.0
- ip access-group VLAN20-IN in
+ ip access-group VLAN20
 !
 ! (Interfaces SVI pour VLANs 40, 45, 99, 100)
 !
@@ -238,7 +238,7 @@ ip access-list extended
  deny   ip 10.20.0.0 0.0.255.255 10.20.0.0 0.0.255.255
  permit ip any any
 !
-ip access-list extended VLAN10-IN
+ip access-list extended VLAN10
  deny   ip 10.20.10.0 0.0.0.255 10.20.20.0 0.0.0.255
  deny   ip 10.20.10.0 0.0.0.255 10.20.40.0 0.0.0.255
  deny   ip 10.20.10.0 0.0.0.255 10.20.45.0 0.0.0.255
