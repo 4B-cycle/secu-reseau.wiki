@@ -25,11 +25,30 @@ Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intr
 <img width="1100" height="1000" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
 
 
-### Plan d'adressage (Aperçu)
-* **Siège (10.10.0.0/16) :** Découpage en VLANs par département (VLAN 10 Admin, VLAN 20 R&D, VLAN 30 Commerce, etc.).
-* **Production (10.20.0.0/16) :** Reprise de la même logique avec l'ajout de VLANs dédiés à la chaîne de montage (VLAN 40) et à l'industriel.
+### 2.1 Plan d'adressage du Siège (10.10.0.0/16)
 
----
+| VLAN | NOM | RESEAU | DESCRIPTION |
+|:---:|---|---|---|
+| **10** | Administration | `10.10.10.0/24` | Postes des employés administratifs (RH, direction, comptabilité) |
+| **20** | R&D | `10.10.20.0/24` | Ingénieurs R&D, prototypes et développement |
+| **30** | Commerce | `10.10.30.0/24` | Equipe commerciale |
+| **50** | DMZ | `10.10.50.0/24` | Serveurs accessibles depuis internet |
+| **70** | WiFi invité | `10.10.70.0/24` | Réseau WiFi isolé pour les visiteurs |
+| **99** | IT / Management | `10.10.99.0/24` | Administration des équipements réseau |
+| **100** | Security | `10.10.100.0/24` | Caméras de surveillance et alarmes |
+| **200** | DataCenter | `10.10.200.0/24` | Active Directory, ERP, CRM, NAS |
+
+### 2.2 Plan d'adressage du Site de Production (Atelier) (10.20.0.0/16)
+
+| VLAN | NOM | RESEAU | DESCRIPTION |
+|:---:|---|---|---|
+| **10** | Administration | `10.20.10.0/24` | Postes administratifs |
+| **20** | R&D | `10.20.20.0/24` | Ingénieurs R&D |
+| **40** | Production | `10.20.40.0/24` | Chaîne d'assemblage informatisée et gestion des stocks |
+| **45** | Industrial | `10.20.45.0/24` | Automates et équipements industriels |
+| **99** | IT / Management | `10.20.99.0/24` | Administration des équipements réseau |
+| **100** | Security | `10.20.100.0/24` | Caméras de surveillance et alarmes |
+
 
 ## 3. Architecture du Datacenter
 
@@ -99,3 +118,13 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 ---
 
 ## 7. Annexes Techniques
+
+
+
+
+## 8. Répartition du travail
+
+Julien : topologie logique datacenter, proof of concept
+Marie : topologie logique site siège et production
+Gaylor : topologie physique datacenter, règle firewall
+Bastien : topologie logique datacenter, rapport
