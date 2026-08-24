@@ -267,6 +267,45 @@ interface GigabitEthernet0/2
 ! (Les autres ports non connectés sont également administrativement éteints)
 ```
 
+
+### 7.4 Règles de pare-feu
+
+Voici la retranscription des règles de filtrage principales appliquées sur nos équipements.
+
+#### FW-HQ-01 (Pare-feu principal siège)
+
+**Interface DMZ (VLAN 120)**
+| ID | Source | Destination | Protocole/Port | Interface | Action / Description |
+|:---:|---|---|---|:---:|---|
+| D01 | DMZ_NET | APP_NET | TCP 443 (HTTPS) | DMZ | **ALLOW** – DMZ → APP (Reverse proxy vers API interne)[cite: 4] |
+
+**Interface LAN (Trafic Utilisateurs)**
+| ID | Source | Destination | Protocole/Port | Interface | Action / Description |
+|:---:|---|---|---|:---:|---|
+| L01 | GUEST_NET | EVERYONE_EXCEPT_GUEST | Any | LAN | **DENY** – Invités isolés, aucun accès aux autres réseaux[cite: 4]. |
+| L02 | USER_NETS | APP_NET | TCP 443 (HTTPS) | LAN | **ALLOW** – Accès des utilisateurs internes vers ERP/CRM[cite: 4]. |
+| L03 | USER_NETS | APP_NET | TCP 636 (LDAPS) | LAN | **ALLOW** – LDAP sécurisé vers l'Active Directory[cite: 4]. |
+| L04 | USER_NETS | APP_NET | TCP/UDP 53 (DNS) | LAN | **ALLOW** – Résolution DNS interne via AD[cite: 4]. |
+| L05 | RD_NET | RDLAB_NET | TCP 22 (SSH) | LAN | **ALLOW** – Accès R&D vers VMs labo en SSH[cite: 4]. |
+| L06 | RD_NET | RDLAB_NET | TCP 3389 (RDP) | LAN | **ALLOW** – Accès R&D vers VMs labo en RDP[cite: 4]. |
+| L07 | IT_NET | JUMP_ADMIN | TCP 22, 443, 3389| LAN | **ALLOW** – Accès de l'IT vers le bastion d'administration[cite: 4]. |
+| L08 | Any | Any | Any | LAN/WAN | **DENY** – Règle implicite par défaut (Deny All)[cite: 4]. |
+
+#### FW-DC-01 (Pare-feu datacenter)
+
+**Interface WAN (Entrée du Datacenter)**
+| ID | Source | Destination | Protocole/Port | Interface | Action / Description |
+|:---:|---|---|---|:---:|---|
+| W01 | RFC 1918 networks | * | Any | WAN | **DENY** – Bloquer réseaux privés non autorisés[cite: 4]. |
+| W02 | Reserved / Bogon | * | Any | WAN | **DENY** – Bloquer adresses bogon en WAN[cite: 4]. |
+
+**Interface LAN (Serveurs)**
+| ID | Source | Destination | Protocole/Port | Interface | Action / Description |
+|:---:|---|---|---|:---:|---|
+| L01 | EMP_NET | APP_NET | TCP 135, 88 | LAN | **ALLOW** – Services RPC et Kerberos vers l'AD[cite: 4]. |
+| L02 | RD_NET | RDLAB_NET | TCP 22, 3389, 443 | LAN | **ALLOW** – Accès complet (SSH, RDP, HTTPS) de la R&D vers son labo[cite: 4]. |
+| L03 | Any | Any | Any | LAN/WAN | **DENY** – Tout trafic non explicitement autorisé est bloqué[cite: 4]. |
+
 Lien du wiki
 https://github.com/4B-cycle/secu-reseau/wiki/Rapport
 
@@ -274,5 +313,5 @@ https://github.com/4B-cycle/secu-reseau/wiki/Rapport
 
 Julien : topologie logique datacenter, proof of concept           
 Marie : topologie logique site siège et production, topologie physique datacenter                  
-Gaylor : topologie logique site siège, diagramme des flux            
+Gaylor : topologie logique site siège et production, diagramme des flux            
 Bastien : topologie logique datacenter, rapport              
