@@ -74,7 +74,7 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 
 **1. Stratégie de sauvegarde et de reprise après incident**
 * Une analyse d'impact doit déterminer la perte de données maximale admissible (RPO) et la durée maximale d'interruption admissible (RTO) pour chaque service.
-* Les services critiques sont l'annuaire, l'ERP/CRM, l'e-commerce et les VMs R&D[cite: 5].
+* Les services critiques sont l'annuaire, l'ERP/CRM, l'e-commerce et les VMs R&D.
 * Nous recommandons des sauvegardes régulières, une copie sur un support distinct, une copie hors site ou hors ligne et des exercices de restauration.
 * Ces mesures permettent de maintenir l'activité malgré un problème, et de reconstruire et remettre en route le système après un sinistre plus rapidement.
 
