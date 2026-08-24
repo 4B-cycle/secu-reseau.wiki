@@ -136,6 +136,10 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 
 
 
+
+Lien du wiki
+https://github.com/4B-cycle/secu-reseau/wiki/Rapport
+
 ## 8. Répartition du travail
 
 Julien : topologie logique datacenter, proof of concept            
