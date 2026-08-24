@@ -22,7 +22,7 @@ L'infrastructure actuelle, composée de matériel grand public, n'est plus adapt
 Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intrusion, le réseau a été segmenté en plusieurs VLANs. Par ailleurs, conformément au cahier des charges, le protocole IPv6 a été désactivé sur l'ensemble des équipements.
 
 **Topologie logique globale :**
-<img width="1500" height="1100" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
+<img alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
 
 
 ### 2.1 Plan d'adressage du siège (10.10.0.0/16)
@@ -56,12 +56,12 @@ Le datacenter, hébergé au siège, est divisé en deux grandes zones contrôlé
 
 **Topologie logique du datacenter :**
 
-<img width="675" height="875" alt="topologiquedatacenter" src="https://github.com/user-attachments/assets/b79802a5-c741-47e5-99bb-23c55a1501a1" />
+<img alt="topologiquedatacenter" src="https://github.com/user-attachments/assets/b79802a5-c741-47e5-99bb-23c55a1501a1" />
 
 
 **Topologie physique du datacenter :**
 
-<img width="1000" height="1000" alt="Topologie_Secu-Topologie_Physique" src="https://github.com/user-attachments/assets/64dba7ef-0e3f-4d91-8d86-138c5de09e74" />
+<img alt="Topologie_Secu-Topologie_Physique" src="https://github.com/user-attachments/assets/64dba7ef-0e3f-4d91-8d86-138c5de09e74" />
 
 
 
@@ -75,7 +75,7 @@ Le datacenter, hébergé au siège, est divisé en deux grandes zones contrôlé
 
 Le diagramme ci-dessous illustre les principaux flux traversant notre infrastructure, en mettant en évidence le rôle central du pare-feu et du tunnel VPN IPsec. La règle de base appliquée sur nos équipements est un refus par défaut (**Deny All**). Les flux sont ensuite autorisés au cas par cas.
 
-<img width="1700" height="1400" alt="Topologie_Secu-Flux drawio" src="https://github.com/user-attachments/assets/316e9690-ad7b-42b2-a731-24f9d051694c" />
+<img alt="Topologie_Secu-Flux drawio" src="https://github.com/user-attachments/assets/316e9690-ad7b-42b2-a731-24f9d051694c" />
 
 
 ### Matrice des principaux flux réseau
