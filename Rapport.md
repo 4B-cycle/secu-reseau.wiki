@@ -140,5 +140,5 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 
 Julien : topologie logique datacenter, proof of concept            
 Marie : topologie logique site siège et production                  
-Gaylor : topologie physique datacenter, règle firewall             
+Gaylor : topologie physique datacenter,diagramme des flux, règle firewall             
 Bastien : topologie logique datacenter, rapport              
