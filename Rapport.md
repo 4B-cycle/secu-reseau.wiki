@@ -138,7 +138,7 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 
 ## 8. Répartition du travail
 
-Julien : topologie logique datacenter, proof of concept
-Marie : topologie logique site siège et production
-Gaylor : topologie physique datacenter, règle firewall
-Bastien : topologie logique datacenter, rapport
+Julien : topologie logique datacenter, proof of concept            
+Marie : topologie logique site siège et production                  
+Gaylor : topologie physique datacenter, règle firewall             
+Bastien : topologie logique datacenter, rapport              
