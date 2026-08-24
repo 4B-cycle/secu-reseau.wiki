@@ -75,7 +75,7 @@ Le datacenter, hébergé au siège, est divisé en deux grandes zones contrôlé
 
 Le diagramme ci-dessous illustre les principaux flux traversant notre infrastructure, en mettant en évidence le rôle central du pare-feu et du tunnel VPN IPsec. La règle de base appliquée sur nos équipements est un refus par défaut (**Deny All**). Les flux sont ensuite autorisés au cas par cas.
 
-<img width="1700" height="1200" alt="Topologie_Secu-Flux drawio" src="https://github.com/user-attachments/assets/316e9690-ad7b-42b2-a731-24f9d051694c" />
+<img width="1700" height="1400" alt="Topologie_Secu-Flux drawio" src="https://github.com/user-attachments/assets/316e9690-ad7b-42b2-a731-24f9d051694c" />
 
 
 ### Matrice des principaux flux réseau
