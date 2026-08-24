@@ -181,7 +181,7 @@ interface Vlan20
  standby 20 priority 105
  standby 20 preempt
  standby 20 track FastEthernet1/10
- ip access-group VLA20-IN in
+ ip access-group VLAN20-IN in
 !
 ! (Configuration HSRP similaire pour les VLANs 30, 99, 100, 200)
 !
