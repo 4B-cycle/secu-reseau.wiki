@@ -10,7 +10,7 @@
 ## 1. Introduction et analyse des besoins
 
 La société Novatech SARL est une PME de 180 employés spécialisée dans la fabrication de matériel électronique. L'entreprise est répartie sur deux sites :
-* **Le Siège (Maison mère) :** Il regroupe les services administratifs, commerciaux, la majorité du département R&D, l'équipe IT et le Datacenter (virtualisé sous Proxmox). Ce site dispose d'une connexion fibre.
+* **Le Siège (Maison mère) :** Il regroupe les services administratifs, commerciaux, la majorité du département R&D, l'équipe IT et le datacenter (virtualisé sous Proxmox). Ce site dispose d'une connexion fibre.
 * **Le Site de Production & Entrepôt :** Il comprend la chaîne d'assemblage, la logistique et une partie de la R&D. Il est connecté via une liaison xDSL.
 
 L'infrastructure actuelle, composée de matériel grand public, n'est plus adaptée aux besoins de sécurité de l'entreprise. L'objectif de ce projet est de concevoir une nouvelle architecture réseau segmentée et sécurisée. Celle-ci doit notamment permettre d'isoler strictement la R&D, de supporter le lancement d'un site e-commerce respectant la norme PCI-DSS, et d'assurer une connexion chiffrée entre les deux sites et pour les travailleurs nomades.
@@ -22,8 +22,7 @@ L'infrastructure actuelle, composée de matériel grand public, n'est plus adapt
 Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intrusion, le réseau a été segmenté en plusieurs VLANs. Par ailleurs, conformément au cahier des charges, le protocole IPv6 a été désactivé sur l'ensemble des équipements.
 
 **Topologie logique globale :**
-<img alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
-
+<img alt="image" src="https://github.com/user-attachments/assets/e64016f1-6b37-47b1-871e-652e79712349" />
 
 ### 2.1 Plan d'adressage du siège (10.10.0.0/16)
 
@@ -101,8 +100,7 @@ Pour valider le fonctionnement de notre architecture de manière opérationnelle
 * **Test d'isolation R&D :** Vérification que les requêtes ping depuis le VLAN R&D vers Internet ou d'autres VLANs sont bien bloquées par les listes de contrôle d'accès (ACL).
 * **Accès DMZ :** Vérification du bon acheminement du trafic entrant (Internet vers Reverse Proxy) en HTTP/HTTPS.
 * **Routage Inter-VLAN :** Validation des communications autorisées par nos commutateurs de niveau 3 (ex: Admin vers AD/ERP).
-* **VPN Nomade :** Test d'accès fonctionnel depuis un client externe vers le réseau interne (ERP/CRM).
-
+* **VPN Site-to-Site :** Vérification de l'établissement du tunnel IPsec et validation du trafic chiffré entre le réseau du siège et celui de l'atelier de production.
 ---
 
 ## 6. Propositions d'évolutions (Hors Contexte)
@@ -190,6 +188,23 @@ router ospf 1
  network 10.10.0.0 0.0.255.255 area 0
 !
 ip route 0.0.0.0 0.0.0.0 10.10.0.253
+!
+!
+ip access-list extended VLAN10-IN
+ deny   ip 10.10.10.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny   ip 10.10.10.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny   ip 10.10.10.0 0.0.0.255 10.10.70.0 0.0.0.255
+ deny   ip 10.10.10.0 0.0.0.255 10.10.100.0 0.0.0.255
+ permit ip any any
+!
+ip access-list extended VLAN70-IN
+ deny   ip 10.10.70.0 0.0.0.255 10.10.10.0 0.0.0.255
+ deny   ip 10.10.70.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny   ip 10.10.70.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny   ip 10.10.70.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny   ip 10.10.70.0 0.0.0.255 10.10.100.0 0.0.0.255
+ deny   ip 10.10.70.0 0.0.0.255 10.10.200.0 0.0.0.255
+ permit ip any any
 ```
 ### 7.2 Switch couche 3 - Atelier/Production (MSW-PS-01)
 
@@ -218,8 +233,8 @@ interface Vlan20
 !
 ip route 0.0.0.0 0.0.0.0 10.20.0.253
 !
-! --- ACLs de sécurité (Deny Inter-VLAN par défaut) ---
-ip access-list extended BLOCK-INTER-VLAN
+! --- ACLs de sécurité---
+ip access-list extended
  deny   ip 10.20.0.0 0.0.255.255 10.20.0.0 0.0.255.255
  permit ip any any
 !
@@ -297,7 +312,7 @@ Voici la retranscription des règles de filtrage principales appliquées sur nos
 
 #### FW-DC-01 (Pare-feu datacenter)
 
-**Interface WAN (Entrée du Datacenter)**
+**Interface WAN (Entrée du datacenter)**
 | ID | Source | Destination | Protocole/Port | Interface | Action / Description |
 |:---:|---|---|---|:---:|---|
 | W01 | RFC 1918 networks | * | Any | WAN | **DENY** – Bloquer réseaux privés non autorisés. |
@@ -319,7 +334,7 @@ Les différentes tâches de conception et de rédaction ont été réparties au 
 
 | Membre de l'équipe | Tâches principales et responsabilités |
 |:---|:---|
-| **Julien Willems** | Topologie logique du Datacenter, Maquettage / Proof of Concept (GNS3) |
-| **Marie Pierrard** | Topologies logiques (Siège & Production), Topologie physique du Datacenter |
+| **Julien Willems** | Topologie logique du datacenter, Maquettage / Proof of Concept (GNS3) |
+| **Marie Pierrard** | Topologies logiques (Siège & Production), Topologie physique du datacenter |
 | **Gaylor Lamand** | Topologies logiques (Siège & Production), Réalisation du diagramme des flux |
-| **Bastien Eloin** | Topologie logique du Datacenter, Rédaction du rapport |             
+| **Bastien Eloin** | Topologie logique du datacenter, Rédaction du rapport |             
