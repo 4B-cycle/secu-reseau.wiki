@@ -306,7 +306,7 @@ Voici la retranscription des règles de filtrage principales appliquées sur nos
 | L02 | RD_NET | RDLAB_NET | TCP 22, 3389, 443 | LAN | **ALLOW** – Accès complet (SSH, RDP, HTTPS) de la R&D vers son labo[cite: 4]. |
 | L03 | Any | Any | Any | LAN/WAN | **DENY** – Tout trafic non explicitement autorisé est bloqué[cite: 4]. |
 
-Lien du wiki
+### 7.5 Lien du wiki
 https://github.com/4B-cycle/secu-reseau/wiki/Rapport
 
 ## 8. Répartition du travail
