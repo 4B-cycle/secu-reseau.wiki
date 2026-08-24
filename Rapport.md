@@ -171,6 +171,7 @@ interface Vlan10
  standby 10 priority 105
  standby 10 preempt
  standby 10 track FastEthernet1/10
+ ip access-group VLAN10-IN in
 !
 interface Vlan20
  description "R&D"
@@ -180,6 +181,7 @@ interface Vlan20
  standby 20 priority 105
  standby 20 preempt
  standby 20 track FastEthernet1/10
+ ip access-group VLA20-IN in
 !
 ! (Configuration HSRP similaire pour les VLANs 30, 99, 100, 200)
 !
