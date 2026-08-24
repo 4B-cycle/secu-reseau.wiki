@@ -1,7 +1,7 @@
 # Rapport de projet : Sécurité des réseaux - Novatech SARL
 
 **Client :** Novatech SARL  
-**Cours :** Sécurité des réseaux (Examen pratique - Seconde session)  
+**Cours :** Sécurité des réseaux (Examen pratique - seconde session)  
 **Groupe :** Julien Willems, Marie Pierrard, Gaylor Lamand, Bastien Eloin                                                                                     
 **Date :** 24 aout  
 
@@ -134,15 +134,145 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 ## 7. Annexes techniques
 
 
+Voici les extraits de configuration de nos équipements principaux, démontrant le routage, le filtrage (ACL) et le durcissement (DHCP Snooping, Port-Security).
+
+### 7.1 Switch couche 3 - Siège (MSW-HQ-01)
+*Ce switch L3 gère le routage inter-VLAN côté siège (partie gauche).*
 
 
+```cisco
+! Configuration MSW-HQ-01
+hostname MSW-HQ-01
+!
+no ip domain lookup
+ip domain name novatech.lab
+!
+spanning-tree vlan 10 priority 8192
+spanning-tree vlan 20 priority 8192
+spanning-tree vlan 30 priority 8192
+spanning-tree vlan 99 priority 16384
+spanning-tree vlan 100 priority 16384
+spanning-tree vlan 200 priority 16384
+!
+interface FastEthernet1/10
+ description "-> FW-HQ-01"
+ no switchport
+ ip address 10.10.0.250 255.255.255.252
+ duplex full
+ speed 100
+!
+interface Vlan10
+ description "ADMINISTRATION"
+ ip address 10.10.10.252 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.254
+ standby 10 priority 105
+ standby 10 preempt
+ standby 10 track FastEthernet1/10
+!
+interface Vlan20
+ description "R&D"
+ ip address 10.10.20.252 255.255.255.0
+ standby version 2
+ standby 20 ip 10.10.20.254
+ standby 20 priority 105
+ standby 20 preempt
+ standby 20 track FastEthernet1/10
+!
+! (Configuration HSRP similaire pour les VLANs 30, 99, 100, 200)
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.10.0.0 0.0.255.255 area 0
+!
+ip route 0.0.0.0 0.0.0.0 10.10.0.253
+```
+### 7.2 Switch couche 3 - Atelier/Production (MSW-PS-01)
+
+```
+! Configuration MSW-PS-01
+hostname MSW-PS-01
+!
+interface FastEthernet1/10
+ description *** LINK TO FIREWALL ***
+ no switchport
+ ip address 10.20.0.254 255.255.255.0
+ duplex full
+ speed 100
+!
+interface Vlan10
+ description ADMINISTRATION
+ ip address 10.20.10.254 255.255.255.0
+ ip access-group VLAN10-IN in
+!
+interface Vlan20
+ description R&D
+ ip address 10.20.20.254 255.255.255.0
+ ip access-group VLAN20-IN in
+!
+! (Interfaces SVI pour VLANs 40, 45, 99, 100)
+!
+ip route 0.0.0.0 0.0.0.0 10.20.0.253
+!
+! --- ACLs de sécurité (Deny Inter-VLAN par défaut) ---
+ip access-list extended BLOCK-INTER-VLAN
+ deny   ip 10.20.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+ permit ip any any
+!
+ip access-list extended VLAN10-IN
+ deny   ip 10.20.10.0 0.0.0.255 10.20.20.0 0.0.0.255
+ deny   ip 10.20.10.0 0.0.0.255 10.20.40.0 0.0.0.255
+ deny   ip 10.20.10.0 0.0.0.255 10.20.45.0 0.0.0.255
+ deny   ip 10.20.10.0 0.0.0.255 10.20.99.0 0.0.0.255
+ deny   ip 10.20.10.0 0.0.0.255 10.20.100.0 0.0.0.255
+ permit ip any any
+!
+! (ACLs similaires appliquées pour restreindre les VLANs 20, 40, 45 et 100)
+```
+### 7.3 Switch couche 2 - Accès Siège (SW-HQ-10)
+
+```
+! Configuration SW-HQ-10
+hostname SW-HQ-10
+!
+! --- Sécurisation Niveau 2 ---
+ip arp inspection vlan 10
+ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping
+!
+interface GigabitEthernet0/0
+ switchport trunk allowed vlan 10,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport port-security mac-address sticky
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface GigabitEthernet3/3
+ switchport access vlan 10
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security mac-address sticky
+!
+interface Vlan99
+ description MANAGEMENT
+ ip address 10.10.99.200 255.255.255.0
+!
+ip default-gateway 10.10.99.254
+!
+! --- Désactivation de ports inutilisés ---
+interface GigabitEthernet0/2
+ shutdown
+! (Les autres ports non connectés sont également administrativement éteints)
+```
 
 Lien du wiki
 https://github.com/4B-cycle/secu-reseau/wiki/Rapport
 
 ## 8. Répartition du travail
 
-Julien : topologie logique datacenter, proof of concept            
-Marie : topologie logique site siège et production                  
-Gaylor : topologie physique datacenter,diagramme des flux, règle firewall             
+Julien : topologie logique datacenter, proof of concept           
+Marie : topologie logique site siège et production, topologie physique datacenter                  
+Gaylor : topologie logique site siège, diagramme des flux            
 Bastien : topologie logique datacenter, rapport              
