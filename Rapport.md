@@ -1,4 +1,4 @@
-# Rapport de Projet : Sécurité des Réseaux - Novatech SARL
+# Rapport de projet : Sécurité des réseaux - Novatech SARL
 
 **Client :** Novatech SARL  
 **Cours :** Sécurité des réseaux (Examen pratique - Seconde session)  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Introduction et Analyse des Besoins
+## 1. Introduction et analyse des besoins
 
 La société Novatech SARL est une PME de 180 employés spécialisée dans la fabrication de matériel électronique. L'entreprise est répartie sur deux sites :
 * **Le Siège (Maison mère) :** Il regroupe les services administratifs, commerciaux, la majorité du département R&D, l'équipe IT et le Datacenter (virtualisé sous Proxmox). Ce site dispose d'une connexion fibre.
@@ -17,15 +17,15 @@ L'infrastructure actuelle, composée de matériel grand public, n'est plus adapt
 
 ---
 
-## 2. Topologie Globale et Segmentation
+## 2. Topologie globale et segmentation
 
 Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intrusion, le réseau a été segmenté en plusieurs VLANs. Par ailleurs, conformément au cahier des charges, le protocole IPv6 a été désactivé sur l'ensemble des équipements.
 
-**Topologie Logique Globale :**
-<img width="1100" height="1000" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
+**Topologie logique globale :**
+<img width="1500" height="1100" alt="Topologie_Secu-Topologie_Logique drawio" src="https://github.com/user-attachments/assets/a69a3284-e91c-4546-a1ec-49253ced784f" />
 
 
-### 2.1 Plan d'adressage du Siège (10.10.0.0/16)
+### 2.1 Plan d'adressage du siège (10.10.0.0/16)
 
 | VLAN | NOM | RESEAU | DESCRIPTION |
 |:---:|---|---|---|
@@ -38,7 +38,7 @@ Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intr
 | **100** | Security | `10.10.100.0/24` | Caméras de surveillance et alarmes |
 | **200** | DataCenter | `10.10.200.0/24` | Active Directory, ERP, CRM, NAS |
 
-### 2.2 Plan d'adressage du Site de Production (Atelier) (10.20.0.0/16)
+### 2.2 Plan d'adressage du site de production (10.20.0.0/16)
 
 | VLAN | NOM | RESEAU | DESCRIPTION |
 |:---:|---|---|---|
@@ -50,16 +50,16 @@ Afin de réduire la surface d'attaque et de limiter la propagation en cas d'intr
 | **100** | Security | `10.20.100.0/24` | Caméras de surveillance et alarmes |
 
 
-## 3. Architecture du Datacenter
+## 3. Architecture du datacenter
 
-Le Datacenter, hébergé au siège, est divisé en deux grandes zones contrôlées par le pare-feu.
+Le datacenter, hébergé au siège, est divisé en deux grandes zones contrôlées par le pare-feu.
 
-**Topologie Logique du Datacenter :**
+**Topologie logique du datacenter :**
 
 <img width="675" height="875" alt="topologiquedatacenter" src="https://github.com/user-attachments/assets/b79802a5-c741-47e5-99bb-23c55a1501a1" />
 
 
-**Topologie Physique du Datacenter :**
+**Topologie physique du datacenter :**
 
 <img width="1000" height="1000" alt="Topologie_Secu-Topologie_Physique" src="https://github.com/user-attachments/assets/64dba7ef-0e3f-4d91-8d86-138c5de09e74" />
 
@@ -71,9 +71,23 @@ Le Datacenter, hébergé au siège, est divisé en deux grandes zones contrôlé
 
 ---
 
-## 4. Politique de Sécurité et Règles de Filtrage
+## 4. Diagramme des flux et règles de filtrage
 
-La règle de base appliquée sur nos pare-feux est un refus par défaut (**Deny All**). Les flux sont ensuite autorisés au cas par cas.
+Le diagramme ci-dessous illustre les principaux flux traversant notre infrastructure, en mettant en évidence le rôle central du pare-feu et du tunnel VPN IPsec. La règle de base appliquée sur nos équipements est un refus par défaut (**Deny All**). Les flux sont ensuite autorisés au cas par cas.
+
+<img width="1700" height="1200" alt="Topologie_Secu-Flux drawio" src="https://github.com/user-attachments/assets/316e9690-ad7b-42b2-a731-24f9d051694c" />
+
+
+### Matrice des principaux flux réseau
+
+| COULEUR | NOM DU FLUX | Source (IP : Port) | Destination (IP : Port) | DESCRIPTION |
+|:---:|---|---|---|---|
+| **Vert** | Sortie Web R&D | `10.10.20.x` | Internet (80, 443) | Les postes du VLAN R&D accèdent à Internet via le pare-feu. Seuls les flux Web (HTTP/HTTPS) autorisés sont transmis. |
+| **Noir** | Wifi Invités (Guest) | `10.10.70.x` | Internet (80, 443) | Réseau WiFi isolé destiné aux visiteurs. Accès Internet uniquement, sans communication avec les réseaux internes de l'entreprise. |
+| **Rouge** | Accès client E-commerce | Internet : Publique | DMZ - Serveur Web (`10.10.50.x : 443`) | Le Pare-feu redirige les clients Internet vers le serveur Web en DMZ. Le LAN interne reste invisible. |
+| **Jaune** | Accès industrial datacenter | `10.20.45.x` | Data Center - Proxmox / ERP / CRM (`10.10.200.x`) | Flux métier critique. Traverse le tunnel VPN IPsec établi sur la liaison xDSL entre l'Entrepôt et le Siège (Routage pur). |
+| **Violet** | Accès commerciaux datacenter | `10.10.30.x` | Data Center - Proxmox / Active Directory, ERP, CRM (`10.10.200.x`) | Les postes du service Commercial accèdent aux applications métier (ERP, CRM, Active Directory) hébergées dans le datacenter. |
+
 
 * **Isolement de la R&D :** Le département R&D manipule des données sensibles (prototypes, code source). Son VLAN est isolé : aucun accès direct à Internet n'est permis et les communications vers les autres VLANs administratifs sont bloquées.
 * **Wi-Fi Invités :** Le VLAN Guest (70) a uniquement l'autorisation d'accéder à Internet. Tout trafic à destination du réseau interne est rejeté.
@@ -81,7 +95,7 @@ La règle de base appliquée sur nos pare-feux est un refus par défaut (**Deny 
 
 ---
 
-## 5. Preuve de Concept (POC) - Environnement CML
+## 5. Preuve de Concept (POC)
 
 Pour valider le fonctionnement de notre architecture tout en respectant la contrainte technique de CML (maximum 5 machines actives simultanément), nous avons ciblé nos tests sur les aspects critiques :
 
@@ -117,7 +131,7 @@ Bien que ces éléments ne fassent pas partie des livrables techniques du POC, n
 
 ---
 
-## 7. Annexes Techniques
+## 7. Annexes techniques
 
 
 
