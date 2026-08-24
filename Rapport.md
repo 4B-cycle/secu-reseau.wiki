@@ -97,7 +97,11 @@ Le diagramme ci-dessous illustre les principaux flux traversant notre infrastruc
 
 ## 5. Preuve de Concept (POC)
 
-Pour valider le fonctionnement de notre architecture tout en respectant la contrainte technique de CML (maximum 5 machines actives simultanément), nous avons ciblé nos tests sur les aspects critiques :
+Pour valider le fonctionnement de notre architecture de manière opérationnelle, nous avons réalisé une maquette virtuelle sous **GNS3**. Nous avons ciblé nos tests sur les aspects critiques de la topologie :
+* **Test d'isolation R&D :** Vérification que les requêtes ping depuis le VLAN R&D vers Internet ou d'autres VLANs sont bien bloquées par les listes de contrôle d'accès (ACL).
+* **Accès DMZ :** Vérification du bon acheminement du trafic entrant (Internet vers Reverse Proxy) en HTTP/HTTPS.
+* **Routage Inter-VLAN :** Validation des communications autorisées par nos commutateurs de niveau 3 (ex: Admin vers AD/ERP).
+* **VPN Nomade :** Test d'accès fonctionnel depuis un client externe vers le réseau interne (ERP/CRM).
 
 ---
 
@@ -311,7 +315,11 @@ https://github.com/4B-cycle/secu-reseau/wiki/Rapport
 
 ## 8. Répartition du travail
 
-Julien : topologie logique datacenter, proof of concept           
-Marie : topologie logique site siège et production, topologie physique datacenter                  
-Gaylor : topologie logique site siège et production, diagramme des flux            
-Bastien : topologie logique datacenter, rapport              
+Les différentes tâches de conception et de rédaction ont été réparties au sein du groupe de la manière suivante :
+
+| Membre de l'équipe | Tâches principales et responsabilités |
+|:---|:---|
+| **Julien Willems** | Topologie logique du Datacenter, Maquettage / Proof of Concept (GNS3) |
+| **Marie Pierrard** | Topologies logiques (Siège & Production), Topologie physique du Datacenter |
+| **Gaylor Lamand** | Topologies logiques (Siège & Production), Réalisation du diagramme des flux |
+| **Bastien Eloin** | Topologie logique du Datacenter, Rédaction du rapport |             
